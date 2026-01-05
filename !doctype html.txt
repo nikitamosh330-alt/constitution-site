@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Конституция отношений</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --text:#eaf0ff;
+      --muted:#a9b5d6;
+      --ok:#41d17f;
+      --no:#ff5c7a;
+      --accent:#7aa2ff;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(122,162,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(65,209,127,.22), transparent 55%),
+        radial-gradient(900px 600px at 40% 110%, rgba(255,92,122,.18), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    .container{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      padding:28px 0 60px;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.55);
+      border-bottom:1px solid var(--line);
+      z-index:10;
+    }
+    .topbar{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(122,162,255,1), rgba(65,209,127,1));
+      box-shadow: 0 10px 30px rgba(122,162,255,.25);
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:14px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a:hover{ color:var(--text); }
+
+    .hero{
+      padding:36px 0 22px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .hero{ grid-template-columns:1fr; }
+    }
+
+    .panel{
+      background: rgba(18,26,51,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 3.6vw, 46px);
+      line-height:1.08;
+    }
+    .lead{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+    }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .mini h2{ margin:0 0 12px; font-size:18px; }
+    .mini .muted{ color:var(--muted); font-size:14px; line-height:1.5; }
+    .mini .btns{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:700;
+      font-size:14px;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(122,162,255,1), rgba(65,209,127,1));
+      color:#091028;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border:1px solid var(--line);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.09); }
+
+    section{ margin-top:18px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns:1fr; }
+    }
+
+    .card-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .tag{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:800;
+      letter-spacing:.2px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .tag.ok{ color: var(--ok); }
+    .tag.no{ color: var(--no); }
+
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .item{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:12px 12px;
+      border-radius:14px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .icon{
+      width:24px; height:24px;
+      display:grid; place-items:center;
+      border-radius:10px;
+      flex: 0 0 auto;
+      margin-top:1px;
+      font-weight:900;
+    }
+    .icon.ok{ background: rgba(65,209,127,.14); color: var(--ok); border:1px solid rgba(65,209,127,.25);}
+    .icon.no{ background: rgba(255,92,122,.14); color: var(--no); border:1px solid rgba(255,92,122,.25);}
+    .item b{ display:block; margin-bottom:2px; }
+    .item span{ color: var(--muted); font-size:13px; line-height:1.35; }
+
+    .rules{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width: 980px){ .rules{ grid-template-columns:1fr; } }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.04);
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    details p{
+      margin:10px 0 0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+
+    .footer{
+      margin-top:26px;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+
+    .note{
+      border-left: 3px solid var(--accent);
+      padding:12px 14px;
+      background: rgba(122,162,255,.08);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .search{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top:12px;
+    }
+    input[type="search"]{
+      width:100%;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:10px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    input[type="search"]::placeholder{ color: rgba(234,240,255,.55); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>Конституция отношений</div>
+    </div>
+    <nav>
+      <a href="#principles">Принципы</a>
+      <a href="#can">Можно</a>
+      <a href="#cant">Нельзя</a>
+      <a href="#disputes">Конфликты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <section class="panel">
+      <h1>Конституция отношений</h1>
+      <p class="lead">
+        Набор простых правил, которые помогают строить уважительные, безопасные и честные отношения.
+        Здесь есть «что можно» и «что нельзя» — без морализаторства, но с акцентом на границы и согласие.
+      </p>
+
+      <div class="chips">
+        <div class="chip">Согласие</div>
+        <div class="chip">Границы</div>
+        <div class="chip">Уважение</div>
+        <div class="chip">Честность</div>
+        <div class="chip">Безопасность</div>
+      </div>
+
+      <div class="search" title="Фильтр по правилам">
+        <input id="q" type="search" placeholder="Поиск по правилам: например «ревность», «доверие», «границы»…" />
+      </div>
+    </section>
+
+    <aside class="panel mini">
+      <h2>Как пользоваться</h2>
+      <p class="muted">
+        Пройдитесь по правилам вместе и отметьте, что важно именно вам. В конце можно дописать «поправки» —
+        это нормально: отношения живые.
+      </p>
+      <div class="btns">
+        <button class="btn-primary" id="openAll">Открыть все</button>
+        <button class="btn-ghost" id="closeAll">Свернуть все</button>
+      </div>
+      <div style="margin-top:14px" class="note">
+        <b style="color:var(--text)">Важно:</b> если есть угрозы, насилие, контроль, преследование — это не «конфликт»,
+        а ситуация риска. Обращайтесь за помощью к близким/службам поддержки.
+      </div>
+    </aside>
+  </div>
+
+  <section id="principles" class="panel">
+    <div class="card-title">
+      <h2 style="margin:0">Базовые принципы</h2>
+      <span class="tag">ядро</span>
+    </div>
+
+    <div class="rules">
+      <details class="rule" open>
+        <summary>1) Согласие — обязательно</summary>
+        <p>Любая близость, тема разговора, формат общения — только по взаимному согласию. «Нет» и «стоп» не обсуждаются и не наказываются.</p>
+      </details>
+
+      <details class="rule" open>
+        <summary>2) Границы — уважаются</summary>
+        <p>У каждого есть право на личное пространство, время, друзей, хобби, переписки и собственные решения. Границы можно обсуждать, но не ломать.</p>
+      </details>
+
+      <details class="rule" open>
+        <summary>3) Ответственность — за свои чувства и поступки</summary>
+        <p>Мы можем влиять друг на друга, но не отвечаем за эмоции партнёра полностью. Просим, договариваемся, а не обвиняем и не «воспитываем».</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div id="can" class="panel">
+      <div class="card-title">
+        <h2 style="margin:0">Что можно в отношениях</h2>
+        <span class="tag ok">МОЖНО</span>
+      </div>
+
+      <ul class="list">
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Говорить о желаниях и потребностях</b><span>Озвучивать «мне важно…», «мне нужно…», «мне неприятно…».</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Договариваться о правилах пары</b><span>Про финансы, быт, верность/границы флирта, личное время, соцсети.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Спорить и не соглашаться</b><span>Разные мнения нормальны, если сохраняется уважение и безопасность.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Просить поддержку</b><span>Сочувствие, объятия, помощь, совместный план — это ок.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Проводить время отдельно</b><span>Друзья, хобби, спорт, отдых в одиночестве — укрепляют, а не «угрожают».</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon ok">✓</div>
+          <div><b>Менять договорённости</b><span>Если жизнь изменилась — пересматриваем правила, а не терпим молча.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div id="cant" class="panel">
+      <div class="card-title">
+        <h2 style="margin:0">Что нельзя в отношениях</h2>
+        <span class="tag no">НЕЛЬЗЯ</span>
+      </div>
+
+      <ul class="list">
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Унижение, оскорбления, «шутки» в больное</b><span>Критика — по делу, без обесценивания личности.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Контроль и слежка</b><span>Пароли, геолокация, проверки телефона без согласия, допросы — это не забота.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Манипуляции</b><span>Молчание «в наказание», угрозы уходом, вина, шантаж, сравнения — разрушают доверие.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Насилие (физическое, сексуальное, психологическое)</b><span>Любые формы давления и принуждения недопустимы.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Запреты на друзей/родных/работу</b><span>Партнёр не имеет права изолировать вас от мира.</span></div>
+        </li>
+        <li class="item rule">
+          <div class="icon no">✕</div>
+          <div><b>Нарушать договорённости «втихую»</b><span>Если что-то не устраивает — обсуждаем и меняем правила честно.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="disputes" class="panel">
+    <div class="card-title">
+      <h2 style="margin:0">Как решать конфликты (мягкая процедура)</h2>
+      <span class="tag">практика</span>
+    </div>
+
+    <div class="rules">
+      <details class="rule">
+        <summary>Шаг 1: Пауза</summary>
+        <p>Если эмоции зашкаливают — берём паузу на 20–60 минут. Важно договориться: «Я вернусь к разговору в …».</p>
+      </details>
+      <details class="rule">
+        <summary>Шаг 2: Я‑сообщения</summary>
+        <p>Формула: «Когда происходит X, я чувствую Y, мне важно Z, я прошу …». Без «ты всегда/ты никогда».</p>
+      </details>
+      <details class="rule">
+        <summary>Шаг 3: Один вопрос — одно решение</summary>
+        <p>Не смешиваем всё сразу. Выбираем один пункт, принимаем конкретное решение и проверяем через неделю.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="footer">
+    <div>
+      © «Конституция отношений». Можно дополнять и менять под вашу пару.
+    </div>
+  </section>
+</main>
+
+<script>
+  // open/close all details
+  const openAllBtn = document.getElementById('openAll');
+  const closeAllBtn = document.getElementById('closeAll');
+  const details = () => Array.from(document.querySelectorAll('details.rule'));
+
+  openAllBtn.addEventListener('click', () => details().forEach(d => d.open = true));
+  closeAllBtn.addEventListener('click', () => details().forEach(d => d.open = false));
+
+  // simple search filter across .rule blocks (li + details)
+  const q = document.getElementById('q');
+  const rules = Array.from(document.querySelectorAll('.rule'));
+
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    rules.forEach(el => {
+      const text = el.innerText.toLowerCase();
+      el.style.display = (!term || text.includes(term)) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
